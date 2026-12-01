@@ -1,0 +1,22 @@
+{
+  "name": "@tessera/claude-hooks",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Claude Code hooks for this repo: block raw values, Biome and typecheck after edits, typecheck before a turn ends",
+  "type": "module",
+  "bin": {
+    "tessera-check-raw-values": "./src/cli.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@tessera/tokens": "workspace:*",
+    "@tessera/tsconfig": "workspace:*",
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

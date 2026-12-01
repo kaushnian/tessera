@@ -6,6 +6,8 @@ import axe from "axe-core";
 import { expect } from "vitest";
 
 export async function expectNoAxeViolations(container: Element): Promise<void> {
+  // An empty container has no violations; that pass would be meaningless.
+  expect(container.childElementCount, "nothing rendered to check").toBeGreaterThan(0);
   const { violations } = await axe.run(container, {
     // jsdom has no layout, so axe can't compute contrast. Token tests enforce contrast pairs.
     rules: { "color-contrast": { enabled: false } },

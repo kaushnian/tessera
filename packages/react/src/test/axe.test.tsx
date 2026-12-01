@@ -12,4 +12,9 @@ describe("expectNoAxeViolations", () => {
     const { container } = render(<button type="button" />);
     await expect(expectNoAxeViolations(container)).rejects.toThrow(/button-name/);
   });
+
+  it("fails when nothing rendered, instead of passing vacuously", async () => {
+    const { container } = render(null);
+    await expect(expectNoAxeViolations(container)).rejects.toThrow(/nothing rendered/);
+  });
 });

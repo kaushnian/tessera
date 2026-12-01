@@ -11,6 +11,10 @@
     "control": {
       "$value": "{primitive.space.10}",
       "$description": "40px. Height of Button, Input and Select (h-control); meets the 24px minimum target size."
+    },
+    "control-sm": {
+      "$value": "{primitive.space.8}",
+      "$description": "32px. Height of small Button, Input and Select (h-control-sm), for dense toolbars and table rows. Use control (40px) by default."
     }
   }
 }

@@ -64,6 +64,7 @@
   --spacing-2xl: var(--tsr-spacing-2xl);
   --spacing-3xl: var(--tsr-spacing-3xl);
   --spacing-control: var(--tsr-spacing-control);
+  --spacing-control-sm: var(--tsr-spacing-control-sm);
   --font-sans: var(--tsr-font-sans);
   --font-mono: var(--tsr-font-mono);
   --font-weight-regular: var(--tsr-font-weight-regular);

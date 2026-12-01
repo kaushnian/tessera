@@ -380,6 +380,15 @@ export const tokens = {
     "dark": "40px",
     "description": "40px. Height of Button, Input and Select (h-control); meets the 24px minimum target size."
   },
+  "spacing-control-sm": {
+    "tier": "component",
+    "type": "dimension",
+    "cssVar": "--tsr-spacing-control-sm",
+    "themeVar": "--spacing-control-sm",
+    "light": "32px",
+    "dark": "32px",
+    "description": "32px. Height of small Button, Input and Select (h-control-sm), for dense toolbars and table rows. Use control (40px) by default."
+  },
   "font-sans": {
     "tier": "semantic",
     "type": "fontFamily",
@@ -609,7 +618,8 @@ export const themeScales = {
     "xl",
     "2xl",
     "3xl",
-    "control"
+    "control",
+    "control-sm"
   ],
   "font": [
     "sans",

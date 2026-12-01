@@ -44,6 +44,7 @@
   --tsr-spacing-2xl: 32px;
   --tsr-spacing-3xl: 48px;
   --tsr-spacing-control: 40px;
+  --tsr-spacing-control-sm: 32px;
   --tsr-font-sans: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --tsr-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --tsr-font-weight-regular: 400;

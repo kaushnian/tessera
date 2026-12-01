@@ -1,4 +1,38 @@
-import type { HTMLAttributes, ReactNode, Ref } from "react";
+import { cva } from "class-variance-authority";
+import { createElement, type HTMLAttributes, type ReactNode, type Ref } from "react";
+import { cn } from "../lib/cn.ts";
+
+// Full class names, not `gap-${gap}`: Tailwind only generates classes it can find as text.
+const stack = cva("flex", {
+  variants: {
+    direction: { row: "flex-row", column: "flex-col" },
+    gap: {
+      none: "",
+      "2xs": "gap-2xs",
+      xs: "gap-xs",
+      sm: "gap-sm",
+      md: "gap-md",
+      lg: "gap-lg",
+      xl: "gap-xl",
+      "2xl": "gap-2xl",
+      "3xl": "gap-3xl",
+    },
+    align: {
+      start: "items-start",
+      center: "items-center",
+      end: "items-end",
+      stretch: "items-stretch",
+      baseline: "items-baseline",
+    },
+    justify: {
+      start: "justify-start",
+      center: "justify-center",
+      end: "justify-end",
+      between: "justify-between",
+    },
+    wrap: { true: "flex-wrap", false: "" },
+  },
+});
 
 /** Elements a Stack can render as. Pick the one that matches the content's meaning. */
 export type StackElement =
@@ -36,7 +70,19 @@ export interface StackProps extends HTMLAttributes<HTMLElement> {
 }
 
 /** Lays out children in a row or column with token-based spacing. The building block for layout. */
-export function Stack(_props: StackProps): ReactNode {
-  // Stub: renders nothing. The implementation lands in the next commit.
-  return null;
+export function Stack({
+  as: Element = "div",
+  direction = "column",
+  gap = "md",
+  align,
+  justify,
+  wrap = false,
+  className,
+  ...props
+}: StackProps): ReactNode {
+  // createElement, not <Element>: JSX on a union of tags demands a ref that fits every tag at once.
+  return createElement(Element, {
+    ...props,
+    className: cn(stack({ direction, gap, align, justify, wrap }), className),
+  });
 }

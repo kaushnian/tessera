@@ -15,7 +15,9 @@ A React + TypeScript design system built to be consumed by AI agents (MCP server
 - After each task, add an entry to `docs/DECISION-LOG.md` with the owner.
 - Ask before any outward-facing action (creating repos, publishing packages, posting comments).
 
-## Code rules (enforced by hooks/lint once Phase 1 lands)
+## Code rules
+Project hooks (`packages/claude-hooks`, wired in `.claude/settings.json`) block raw values and hand edits to generated files, and report Biome and type errors after each edit. CI runs the same raw-value check. When a hook blocks an edit, use the token it suggests; if none fits, ask the owner or use the `add-token` skill. Never work around a hook.
+
 - No raw colors, spacing, radii or font sizes: token-backed Tailwind utilities only. No arbitrary values (`bg-[#fff]`, `p-[13px]`), no inline style values.
 - Every interactive component: keyboard support, an accessible name, and a vitest-axe test.
 - Public component props are documented with TSDoc (the MCP server reads them).

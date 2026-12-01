@@ -53,5 +53,17 @@ Template:
   - Primitives and semantics shared group names, so semantic `radius.full` referenced itself (`{radius.full}`), a circular reference. The fix was structural (the `primitive` root), not a rename.
   - Style Dictionary's default CSS color transform turns oklch into hex, so the pipeline uses a small custom transform.
   - The plan said to add a pointer to the skill in CLAUDE.md. Left out: the skill's description is already loaded in every session, so a CLAUDE.md line would only duplicate it.
-- How I verified the output: _owner to fill in_ (Claude ran: a clean clone with all tasks green, and broke a dark value, the `@theme` output and a generated file on purpose to watch the right test fail.)
+- How I verified the output: skimmed the diff, ran `pnpm test`, merged on green CI. (Claude ran: a clean clone with all tasks green, and broke a dark value, the `@theme` output and a generated file on purpose to watch the right test fail.)
 - What I'd change in CLAUDE.md / skills / hooks: #4's hook can block edits to `src/generated/` and point to the skill instead.
+
+## 2026-12-01 — #4 Project hooks (+ ADR-0004)
+- Delegated to agent: planning in plan mode, then building `@tessera/claude-hooks`: a PreToolUse hook (blocks raw values in `packages/react/src` and hand edits to `src/generated/`, naming the token fix), a PostToolUse hook (Biome `--write`, then typecheck of the edited package, as feedback), a Stop hook (typechecks changed packages, blocks ending the turn), a CLI that `@tessera/react`'s `lint` runs in CI, 56 tests, and ADR-0004 (drop Stylelint).
+- Decisions (owner): typecheck both after each edit and at the end of the turn; no escape hatch (when no token fits, Claude asks or uses add-token); CI runs the same checker. Claude's calls: a private package instead of loose `.claude/` scripts, so Turborepo gives it typecheck/lint/test with no CI change; hooks fail open on their own errors (CI is the backstop); the Stop hook only warns when `stop_hook_active` is set, to avoid an endless loop.
+- What went wrong / surprised me:
+  - All 56 tests passed on the first run, which proves nothing. Breaking three behaviors on purpose (variant handling, post-edit reporting, the loop guard) turned each one red.
+  - The first hex rule flagged any `#` + hex digits in a string, so `"Invoice #1234"` (likely in Ledgerly) would have been blocked. Hex in TS now only counts when the whole string is a color. `href="#add"` is still a false positive, documented by a test until the Phase 2 ESLint plugin.
+  - The hook shell's `node` is v22 (nvm default) and `pnpm` isn't on its PATH, unlike the `.nvmrc` toolchain. Hooks call `node_modules/.bin` binaries directly and avoid Node 26-only APIs.
+  - Claude Code loads hooks at session start, so the new hooks only ran after the owner reviewed them in `/hooks`.
+  - The owner's global `self-review.sh` Stop hook and the project typecheck Stop hook blocked in the same turn. `stop_hook_active` is shared, so hooks from different sources share loop state: the typecheck hook gets one forced retry.
+- How I verified the output: reviewed the hooks in `/hooks` and watched the live demo. (Live demo: `bg-[#fff]` blocked with the token list; an edit to `generated/theme.css` blocked, pointing to add-token; a type error came back as feedback, and the Stop hook refused to end the turn until it was fixed. Claude also ran the full CI task set with `--force`, a planted `bg-[#fff]` failing `@tessera/react` lint, and the hooks under Node 22.)
+- What I'd change in CLAUDE.md / skills / hooks: Phase 2 swaps `findViolations` for `@tessera/eslint-plugin` behind the same hook and CI step. Phase 3 packages consumer-facing hooks in the plugin; these stay repo-only.

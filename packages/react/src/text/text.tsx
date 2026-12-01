@@ -1,4 +1,22 @@
-import type { HTMLAttributes, ReactNode, Ref } from "react";
+import { cva } from "class-variance-authority";
+import { createElement, type HTMLAttributes, type ReactNode, type Ref } from "react";
+import { cn } from "../lib/cn.ts";
+
+const text = cva("", {
+  variants: {
+    size: { xs: "text-xs", sm: "text-sm", md: "text-md", lg: "text-lg" },
+    tone: {
+      default: "text-fg",
+      muted: "text-fg-muted",
+      accent: "text-accent",
+      danger: "text-danger",
+      success: "text-success",
+      warning: "text-warning",
+      info: "text-info",
+    },
+    weight: { regular: "font-regular", medium: "font-medium", semibold: "font-semibold" },
+  },
+});
 
 /** Elements Text can render as. Headings use Heading; form labels use Field (it wires `htmlFor`). */
 export type TextElement = "p" | "span" | "div" | "strong" | "em";
@@ -21,7 +39,16 @@ export interface TextProps extends HTMLAttributes<HTMLElement> {
 }
 
 /** Body text: paragraphs, labels, hints and metadata, in token sizes and tones. */
-export function Text(_props: TextProps): ReactNode {
-  // Stub: renders nothing. The implementation lands in the next commit.
-  return null;
+export function Text({
+  as: Element = "p",
+  size = "md",
+  tone = "default",
+  weight = "regular",
+  className,
+  ...props
+}: TextProps): ReactNode {
+  return createElement(Element, {
+    ...props,
+    className: cn(text({ size, tone, weight }), className),
+  });
 }

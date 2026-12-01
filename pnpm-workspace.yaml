@@ -6,15 +6,24 @@ packages:
 catalog:
   "@biomejs/biome": 2.6.8
   "@changesets/cli": 3.0.3
+  "@radix-ui/react-slot": 1.5.0
   "@tailwindcss/node": 4.3.5
+  "@testing-library/dom": 10.4.2
+  "@testing-library/jest-dom": 8.0.0
+  "@testing-library/react": 16.3.3
+  "@testing-library/user-event": 14.6.13
   "@types/node": 26.6.6
   "@types/react": 19.3.0
   "@types/react-dom": 19.3.0
+  axe-core: 4.14.1
+  class-variance-authority: 0.7.1
   colorjs.io: 0.7.1
+  jsdom: 31.0.1
   publint: 0.3.25
   react: 19.3.1
   react-dom: 19.3.1
   style-dictionary: 5.8.0
+  tailwind-merge: 3.7.2
   tailwindcss: 4.3.5
   tsdown: 0.23.7
   turbo: 2.11.13
@@ -28,6 +37,9 @@ catalogMode: strict
 # What dependencies may do beyond installing files (pnpm 12). Review each request.
 # tsdown's agent skill is denied: it tells the agent to fetch and follow instructions
 # from GitHub at runtime, which the lockfile doesn't pin (prompt-injection risk).
+minimumReleaseAgeExclude:
+  - tailwind-merge@3.7.2
+
 permissions:
   tsdown:
     skills: false

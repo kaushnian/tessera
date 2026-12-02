@@ -380,6 +380,15 @@ export const tokens = {
     "dark": "40px",
     "description": "40px. Height of Button, Input and Select (h-control); meets the 24px minimum target size."
   },
+  "spacing-control-sm": {
+    "tier": "component",
+    "type": "dimension",
+    "cssVar": "--tsr-spacing-control-sm",
+    "themeVar": "--spacing-control-sm",
+    "light": "32px",
+    "dark": "32px",
+    "description": "32px. Height of small Button, Input and Select (h-control-sm), for dense toolbars and table rows. Use control (40px) by default."
+  },
   "font-sans": {
     "tier": "semantic",
     "type": "fontFamily",
@@ -555,3 +564,79 @@ export const tokens = {
 
 /** A public token name, e.g. `color-fg-muted` or `spacing-md`. */
 export type TokenName = keyof typeof tokens;
+
+/**
+ * Token names per Tailwind theme namespace, e.g. `spacing` gives `p-md`, `gap-md`, `h-control`.
+ * Keys match tailwind-merge's theme groups, so `@tessera/react`'s `cn` is configured from this.
+ */
+export const themeScales = {
+  "color": [
+    "bg",
+    "surface",
+    "surface-raised",
+    "surface-sunken",
+    "overlay",
+    "fg",
+    "fg-muted",
+    "fg-on-accent",
+    "border",
+    "border-strong",
+    "focus-ring",
+    "accent",
+    "accent-hover",
+    "accent-subtle",
+    "danger",
+    "danger-hover",
+    "danger-subtle",
+    "fg-on-danger",
+    "success",
+    "success-subtle",
+    "warning",
+    "warning-subtle",
+    "info",
+    "info-subtle"
+  ],
+  "radius": [
+    "sm",
+    "md",
+    "lg",
+    "xl",
+    "full",
+    "control"
+  ],
+  "shadow": [
+    "sm",
+    "md",
+    "lg"
+  ],
+  "spacing": [
+    "2xs",
+    "xs",
+    "sm",
+    "md",
+    "lg",
+    "xl",
+    "2xl",
+    "3xl",
+    "control",
+    "control-sm"
+  ],
+  "font": [
+    "sans",
+    "mono"
+  ],
+  "font-weight": [
+    "regular",
+    "medium",
+    "semibold"
+  ],
+  "text": [
+    "xs",
+    "sm",
+    "md",
+    "lg",
+    "xl",
+    "2xl",
+    "3xl"
+  ]
+} as const;

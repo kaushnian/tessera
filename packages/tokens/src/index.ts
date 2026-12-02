@@ -7,4 +7,4 @@
  *
  * Only semantic and component tokens are public. Primitives are build inputs.
  */
-export { type TokenName, tokens } from "./generated/tokens.ts";
+export { type TokenName, themeScales, tokens } from "./generated/tokens.ts";

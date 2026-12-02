@@ -1,0 +1,8 @@
+/* What a consuming app does: Tailwind + Tessera's token-only theme + a scan of the component source. */
+@import "tailwindcss";
+@import "@tessera/tokens/theme.css";
+@source "../../../packages/react/src";
+
+body {
+  @apply bg-bg text-fg font-sans;
+}

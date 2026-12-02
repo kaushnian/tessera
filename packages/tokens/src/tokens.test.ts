@@ -12,6 +12,7 @@ import {
   type TokenEntry,
   tokensDir,
 } from "../scripts/build-tokens.ts";
+import { themeScales } from "./generated/tokens.ts";
 
 let entries: TokenEntry[];
 let primitiveNames: string[];
@@ -70,6 +71,19 @@ describe("@theme", () => {
     for (const cssVar of referenced) expect(publicVars, cssVar).toContain(cssVar);
     expect(themeCss).not.toMatch(/primitive/);
     for (const name of primitiveNames) expect(themeCss).not.toContain(`--tsr-${name}`);
+  });
+
+  it("themeScales lists exactly the utility scales @theme defines", () => {
+    // Token lines only (`--color-bg: var(…)`), not resets like `--spacing: initial`.
+    const fromCss = [...themeCss.matchAll(/^ {2}(--[a-z0-9-]+): var\(/gm)]
+      .map((match) => match[1])
+      .filter((themeVar) => themeVar !== undefined && !themeVar.includes("--line-height"));
+    const fromScales = Object.entries(themeScales).flatMap(([namespace, names]) =>
+      names.map((name) => `--${namespace}-${name}`),
+    );
+    expect(fromScales.sort()).toEqual(fromCss.sort());
+    expect(themeScales.spacing).toContain("control");
+    expect(themeScales["font-weight"]).toContain("medium");
   });
 });
 

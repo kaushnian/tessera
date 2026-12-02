@@ -242,6 +242,22 @@ export function formatThemeCss(entries: TokenEntry[]): string {
   ].join("\n");
 }
 
+// `--font-weight-medium` before `--font-…`; `--text-sm--line-height` is a companion, not a scale step.
+const THEME_SCALE =
+  /^--(color|spacing|radius|text|shadow|font-weight|font)-([a-z0-9]+(?:-[a-z0-9]+)*)$/;
+
+/** Token names per Tailwind theme namespace: `spacing: ["2xs", …]` is what gives `p-2xs`, `gap-2xs`… */
+export function themeScalesOf(entries: TokenEntry[]): Record<string, string[]> {
+  const scales: Record<string, string[]> = {};
+  for (const { themeVar } of entries) {
+    const [, namespace, name] = THEME_SCALE.exec(themeVar) ?? [];
+    if (namespace === undefined || name === undefined) continue;
+    scales[namespace] ??= [];
+    scales[namespace].push(name);
+  }
+  return scales;
+}
+
 export function formatTokensTs(entries: TokenEntry[]): string {
   const body = Object.fromEntries(entries.map(({ name, ...rest }) => [name, rest]));
   return [
@@ -252,6 +268,12 @@ export function formatTokensTs(entries: TokenEntry[]): string {
     "",
     "/** A public token name, e.g. `color-fg-muted` or `spacing-md`. */",
     "export type TokenName = keyof typeof tokens;",
+    "",
+    "/**",
+    " * Token names per Tailwind theme namespace, e.g. `spacing` gives `p-md`, `gap-md`, `h-control`.",
+    " * Keys match tailwind-merge's theme groups, so `@tessera/react`'s `cn` is configured from this.",
+    " */",
+    `export const themeScales = ${JSON.stringify(themeScalesOf(entries), null, 2)} as const;`,
     "",
   ].join("\n");
 }

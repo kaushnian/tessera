@@ -71,7 +71,10 @@ export interface ButtonOwnProps {
    * keeps its label, and announces itself as busy (`aria-busy`).
    */
   loading?: boolean;
-  /** Renders the child element (e.g. a router link) with Button's styles instead of a `<button>`. */
+  /**
+   * Renders the child element (e.g. a router link) with Button's styles instead of a `<button>`.
+   * `loading` still sets `aria-busy` and blocks clicks, but shows no spinner (the child is rendered as is).
+   */
   asChild?: boolean;
   /** Ref to the rendered element. */
   ref?: Ref<HTMLButtonElement>;
